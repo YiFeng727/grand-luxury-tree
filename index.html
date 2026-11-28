@@ -693,7 +693,7 @@
             photos.forEach((p, i) => {
                 const y = bottomY + stepY * i + stepY/2;
                 const normalizedH = (y + h/2) / CONFIG.particles.treeHeight; 
-                const r = Math.max(1.0, CONFIG.particles.treeRadius * (1.0 - normalizedH)) + 5.0; 
+                const r = Math.max(1.0, CONFIG.particles.treeRadius * (1.0 - normalizedH)) + 0.5; 
                 const angle = normalizedH * Math.PI * 2 * loops + (Math.PI/4); 
                 p.posTree.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
             });
