@@ -693,7 +693,7 @@
             photos.forEach((p, i) => {
                 const y = bottomY + stepY * i + stepY/2;
                 const normalizedH = (y + h/2) / CONFIG.particles.treeHeight; 
-                const r = Math.max(1.0, CONFIG.particles.treeRadius * (1.0 - normalizedH)) + 0.5; 
+                const r = Math.max(1.0, CONFIG.particles.treeRadius * (1.0 - normalizedH) * 0.6); 
                 const angle = normalizedH * Math.PI * 2 * loops + (Math.PI/4); 
                 p.posTree.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
             });
@@ -766,13 +766,13 @@
                 if (aspect > 1) height = width / aspect; else width = height * aspect;
             }
             const photoGeo = new THREE.PlaneGeometry(width, height);
-            const photoMat = new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide });
+            const photoMat = new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, depthTest: false });
             const photo = new THREE.Mesh(photoGeo, photoMat);
             photo.position.z = 0.05;
             const group = new THREE.Group();
             group.add(frame); group.add(photo);
             frame.scale.set(width/1.5, height/1.5, 1);
-            const s = 1.35; group.scale.set(s,s,s);
+            const s = 1.05; group.scale.set(s,s,s);
             photoMeshGroup.add(group);
             group.renderOrder = 10;
             particleSystem.push(new Particle(group, 'PHOTO', false));
