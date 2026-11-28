@@ -693,7 +693,7 @@
             photos.forEach((p, i) => {
                 const y = bottomY + stepY * i + stepY/2;
                 const normalizedH = (y + h/2) / CONFIG.particles.treeHeight; 
-                const r = Math.max(1.0, CONFIG.particles.treeRadius * (1.0 - normalizedH)) + 3.0; 
+                const r = Math.max(1.0, CONFIG.particles.treeRadius * (1.0 - normalizedH)) + 5.0; 
                 const angle = normalizedH * Math.PI * 2 * loops + (Math.PI/4); 
                 p.posTree.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
             });
@@ -757,10 +757,10 @@
         }
 
         function addPhotoToScene(texture) {
-            const frameGeo = new THREE.BoxGeometry(1.4, 1.4, 0.05);
+            const frameGeo = new THREE.BoxGeometry(1.7, 1.7, 0.06);
             const frameMat = new THREE.MeshStandardMaterial({ color: CONFIG.colors.champagneGold, metalness: 1.0, roughness: 0.1 });
             const frame = new THREE.Mesh(frameGeo, frameMat);
-            let width = 1.2; let height = 1.2;
+            let width = 1.5; let height = 1.5;
             if (texture.image) {
                 const aspect = texture.image.width / texture.image.height;
                 if (aspect > 1) height = width / aspect; else width = height * aspect;
@@ -768,12 +768,13 @@
             const photoGeo = new THREE.PlaneGeometry(width, height);
             const photoMat = new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide });
             const photo = new THREE.Mesh(photoGeo, photoMat);
-            photo.position.z = 0.04;
+            photo.position.z = 0.05;
             const group = new THREE.Group();
             group.add(frame); group.add(photo);
-            frame.scale.set(width/1.2, height/1.2, 1);
-            const s = 0.8; group.scale.set(s,s,s);
+            frame.scale.set(width/1.5, height/1.5, 1);
+            const s = 1.35; group.scale.set(s,s,s);
             photoMeshGroup.add(group);
+            group.renderOrder = 10;
             particleSystem.push(new Particle(group, 'PHOTO', false));
             updatePhotoLayout();
         }
