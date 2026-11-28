@@ -373,8 +373,8 @@
             },
             camera: { z: 50 },
             preload: {
-                autoScanLocal: false,
-                scanCount: 200,
+                autoScanLocal: true,
+                scanCount: 9,
                 images: []
             }
         };
@@ -804,8 +804,8 @@
             const loader = new THREE.TextureLoader();
             if (CONFIG.preload.autoScanLocal) {
                 for (let i = 1; i <= CONFIG.preload.scanCount; i++) {
-                    const pathJpg = `./images/(${i}).jpg`;
-                    const pathPng = `./images/(${i}).png`;
+                    const pathJpg = `./images/${i}.jpg`;
+                    const pathPng = `./images/${i}.png`;
                     loader.load(pathJpg, (t) => { t.colorSpace = THREE.SRGBColorSpace; addPhotoToScene(t); }, undefined, () => {
                              loader.load(pathPng, (t) => { t.colorSpace = THREE.SRGBColorSpace; addPhotoToScene(t); }, undefined, () => {} );
                     });
